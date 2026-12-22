@@ -30,6 +30,18 @@ input{width:100%;padding:13px;border-radius:10px;border:2px solid var(--line);ba
 .li b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .li button{padding:5px 10px;font-size:13px;background:var(--line)}
 .li img{width:38px;height:38px;border-radius:8px}
+#bg{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 30%,#0000 0,#3d0508b0 75%),repeating-conic-gradient(from 0deg at 50% 30%,#c4201b 0 9deg,#b21a17 0 18deg)}
+.play #bg{display:none}
+#bg .card.art{position:absolute;top:-150px;width:70px;height:105px;opacity:.5;scale:var(--s);animation:fall var(--t) linear var(--w) infinite}
+@keyframes fall{from{transform:none}to{transform:translateY(calc(100vh + 300px)) rotate(var(--a))}}
+@media(prefers-reduced-motion:reduce){#bg .card.art{animation-play-state:paused}}
+body:not(.play) #app{position:relative;z-index:1}
+.box{background:#171c29;border-radius:22px;padding:20px;box-shadow:0 14px 40px #0008}
+.menu{margin-top:auto;padding-top:0}
+.hero{position:relative;height:150px;margin-top:-34px}
+.hero .card.art{position:absolute;left:50%;top:0;width:84px;height:126px;margin-left:-42px;transform-origin:50% 130%;transform:rotate(calc(var(--k)*15deg))}
+.hero h1{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%) rotate(-7deg);background:#e3241b;border:5px solid #fff;border-radius:50%;padding:4px 34px 8px;font-size:54px;font-weight:900;color:#ffd21f;-webkit-text-stroke:9px #15110f;paint-order:stroke fill;white-space:nowrap;box-shadow:0 6px 16px #0009}
+.menu .pri{font-size:19px;padding:13px}
 .chars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .chars button{padding:0;border:3px solid transparent;border-radius:14px;overflow:hidden;line-height:0}
 .chars button[aria-pressed=true]{border-color:var(--y)}
@@ -70,12 +82,12 @@ ol{padding-left:20px;color:var(--ink)}li{margin:5px 0}
 .top button{padding:6px 11px;font-size:13px}
 #toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:10px;font-weight:700;z-index:9;max-width:90%}
 #toast:empty{display:none}
-#view,#labels{position:fixed;inset:0;width:100%;height:100%;display:none}
+#view,#labels{position:fixed;left:0;top:0;width:100%;height:var(--vh,100%);display:none}
 #labels{pointer-events:none;overflow:hidden}
 .play #view,.play #labels{display:block}
 .play,html:has(.play){overflow:hidden}
 @media(min-width:1400px){.play .top{position:fixed;right:14px;top:12px}}
-.play #app{position:relative;max-width:760px;height:100dvh;min-height:0;gap:8px;pointer-events:none;z-index:2;padding-bottom:env(safe-area-inset-bottom)}
+.play #app{position:fixed;left:0;right:0;top:0;max-width:760px;height:var(--vh,100dvh);min-height:0;gap:8px;pointer-events:none;z-index:2;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 .play #app button,.play .ov{pointer-events:auto}
 .tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:4px;background:#12151ddd;border-radius:8px;padding:2px 3px 2px 7px;font-size:13px;white-space:nowrap}
 .tag b{max-width:68px;overflow:hidden;text-overflow:ellipsis}
@@ -97,14 +109,20 @@ ol{padding-left:20px;color:var(--ink)}li{margin:5px 0}
 body.play{user-select:none;-webkit-user-select:none}
 #view{touch-action:none;cursor:grab}#view:active{cursor:grabbing}
 .fan{position:relative;flex:none}
-.fan .card{position:absolute;left:50%;bottom:-6px;width:66px;height:99px;margin-left:-33px;font-size:32px;transform-origin:50% 160%;transform:translate(var(--dx),var(--dy)) rotate(var(--rot));transition:transform .12s}
+.fan .card{position:absolute;left:50%;bottom:0;width:66px;height:99px;margin-left:-33px;font-size:32px;transform-origin:50% 160%;transform:translate(var(--dx),var(--dy)) rotate(var(--rot));transition:transform .12s}
 .fan .card.can{transform:translate(var(--dx),calc(var(--dy) - 13px)) rotate(var(--rot))}
 .fan .card.no{filter:brightness(.6)}
 @media(hover:hover){.fan .card:hover{transform:translate(var(--dx),calc(var(--dy) - 24px)) rotate(var(--rot))}}
+.fan .card{touch-action:none;cursor:grab}
+.fan .card.up{transform:translate(var(--dx),calc(var(--dy) - 30px)) rotate(var(--rot));filter:none;z-index:3}
+.fan .card.out{opacity:0}
+#ghost{position:fixed;left:0;top:0;width:84px;height:126px;margin:-88px 0 0 -42px;z-index:8;pointer-events:none;display:none}
+#ghost.fly{transition:transform .16s ease-in}
+#ghost.ready{filter:drop-shadow(0 0 9px #ffe27a)}
 .play #toast{top:118px;width:max-content}
 @media(max-height:480px){.play #app{padding-top:6px}.log3{display:none}.play .top{position:fixed;right:8px;top:6px}.play .top button{padding:5px 8px}.order{position:fixed;left:8px;top:8px;font-size:12px}
-.now3{position:fixed;left:10px;bottom:62px;flex-direction:column;align-items:flex-start;gap:5px;max-width:23vw}.now3 .msg{font-size:15px;text-align:left}
-.play .acts{position:fixed;right:10px;bottom:14px;flex-direction:column;max-width:24vw}.play .acts button{padding:9px 11px}.play #toast{top:44px}}
+.now3{position:fixed;z-index:4;left:10px;bottom:62px;flex-direction:column;align-items:flex-start;gap:5px;max-width:23vw}.now3 .msg{font-size:15px;text-align:left}
+.play .acts{position:fixed;z-index:4;right:10px;bottom:14px;flex-direction:column;max-width:24vw}.play .acts button{padding:9px 11px}.play #toast{top:44px}}
 .card.art{border:0;background-size:100% 100%;background-color:transparent;border-radius:10%/6.7%;box-shadow:0 1px 1px #0008,0 5px 11px #0007}
 .fan .card.art{width:70px;height:105px;margin-left:-35px}
 .tag[data-edge=l],.tag[data-edge=r]{pointer-events:auto;cursor:pointer;opacity:.92}
@@ -112,7 +130,7 @@ body.play{user-select:none;-webkit-user-select:none}
 </style>
 </head>
 <body>
-<canvas id="view" aria-hidden="true"></canvas><div id="labels"></div><div id="app"></div><div id="toast" role="status"></div>
+<canvas id="view" aria-hidden="true"></canvas><div id="labels"></div><div id="bg" aria-hidden="true"></div><div id="app"></div><div id="ghost"></div><div id="toast" role="status"></div>
 
 <script id="engine">
 // ===== 규칙 엔진 (화면/통신과 무관) =====
@@ -555,7 +573,7 @@ const Scene3D=(()=>{
       s.g.position.set(-Math.sin(f)*(rx+.55),0,Math.cos(f)*(rz+.55));s.g.rotation.y=Math.atan2(-s.g.position.x,-s.g.position.z);
     });
     for(const [a,g] of props)g.position.set(-Math.sin(a)*rx*.8,0,Math.cos(a)*rz*.8);
-    cam.position.set(0,1.5,rz+.62);basePitch=tall?-.4:-.35;
+    cam.position.set(0,1.5,rz+.62);basePitch=tall?-.4:H<=480?-.47:-.35;
     if(!cur)cur={y:yaw,p:basePitch,z:1};
     aim();
   }
@@ -613,7 +631,7 @@ const Scene3D=(()=>{
     if(V0&&V.tn<V0.tn)fresh=true;
     if(fresh){flies.splice(0).forEach(f=>scene.remove(f.m));pile.splice(0).forEach(p=>scene.remove(p));addPile(V.top)}
     else{
-      if(V.top!==V0.top)addPile(V.top,handPos(V0.turn));
+      if(V.top!==V0.top)addPile(V.top,V.top===dropped?null:handPos(V0.turn));
       V.players.forEach((p,i)=>{let k=p.cnt-V0.players[i].cnt;for(let j=0;j<Math.min(k,6);j++){const c=cardMesh(-1);c.rotation.x=-PI/2;c.visible=false;scene.add(c);fly(c,new T.Vector3(-.42,.4,0),handPos(i),.25+j*.13,()=>scene.remove(c))}});
     }
     deck.count=V.deck;deck.visible=V.deck>0;
@@ -658,7 +676,8 @@ const Scene3D=(()=>{
     deck.computeBoundingSphere();
     if(ray.intersectObject(deck).length){const b=document.querySelector('[data-a=draw]');if(b)b.click();else toast('지금은 뽑을 수 없어요')}
   });
-  return {update,portraits};
+  const pileXY=()=>{tmp.set(.42,.05,0).project(cam);return [(tmp.x+1)*W/2,(1-tmp.y)*H/2]};
+  return {update,portraits,pileXY};
 })();
 </script>
 
@@ -856,8 +875,10 @@ function render(){
   $('#app').innerHTML=h;
   if(typed!==null&&$('#name'))$('#name').value=typed;
   if($('.hand'))$('.hand').scrollTop=sc;
+  markDrag();
 }
 const RULES=`<div class="ov"><div><h2>규칙</h2><ol>
+<li>내 차례에 카드를 위로 끌어서 놓으면 내요.</li>
 <li>7장으로 시작해요. 색, 숫자, 기호 중 하나가 같으면 낼 수 있어요.</li>
 <li>낼 게 없으면 1장 뽑아요. 뽑은 카드를 낼 수 있으면 바로 내도 돼요.</li>
 <li>⊘ 다음 사람 건너뛰기, ⇄ 방향 바꾸기, +2 다음 사람 2장 먹고 건너뛰기</li>
@@ -868,12 +889,14 @@ const RULES=`<div class="ov"><div><h2>규칙</h2><ol>
 <li>다 털면 남들 손에 남은 카드가 내 점수예요. 숫자는 그대로, 기호 20점, 검은 카드 50점. 먼저 500점이면 최종 우승!</li>
 </ol><button data-a="rules">닫기</button></div></div>`;
 function html(){
-  if(!joined)return `<div class="box"><h1>우노</h1><form class="list" style="gap:12px"><label for="name">이름</label><input id="name" maxlength="8" autocomplete="off" placeholder="이름을 써주세요">${Scene3D?`<div id="chl">캐릭터</div><div class="chars" role="group" aria-labelledby="chl">${Scene3D.portraits().map((u,i)=>`<button type="button" data-a="char" data-i="${i}" aria-label="캐릭터 ${i+1}" aria-pressed="${i===ch}"><img src="${u}" alt=""></button>`).join('')}</div>`:''}<button class="pri">들어가기</button></form></div>`;
+  if(!joined)return `<div class="box menu">${HERO}<form class="list" style="gap:10px"><label for="name">이름</label><input id="name" maxlength="8" autocomplete="off" placeholder="이름을 써주세요">${Scene3D?`<div id="chl">캐릭터</div><div class="chars" role="group" aria-labelledby="chl">${Scene3D.portraits().map((u,i)=>`<button type="button" data-a="char" data-i="${i}" aria-label="캐릭터 ${i+1}" aria-pressed="${i===ch}"><img src="${u}" alt=""></button>`).join('')}</div>`:''}<button class="pri">들어가기</button></form></div>`;
   if(!V)return banner()+'<div class="box"><h2>자리에 앉는 중…</h2></div>';
   const top=`<div class="top"><span>${V.phase==='play'?(Scene3D?'':V.dir>0?'진행 방향 →':'진행 방향 ←'):''}</span><span class="row"><button data-a="rules">규칙</button><button data-a="leave">나가기</button></span></div>`;
   return top+banner()+(V.phase==='play'?(Scene3D?table3d():table()):lobby())+(rules?RULES:'')+(leaving?LEAVE():'');
 }
 const LEAVE=()=>`<div class="ov"><div><h2>게임에서 나갈까요?</h2><p>${V.phase==='play'?'이번 판은 봇이 마저 둬요. ':''}같은 링크로 다시 들어올 수 있어요.</p><button class="red" data-a="quit">나가기</button><button data-a="leave">계속하기</button></div></div>`;
+const HERO=`<div class="hero">${['r7','yS','gR','bD','wF'].map((k,i)=>`<i class="card ${CardArt.css(k)}" style="--k:${i-2}"></i>`).join('')}<h1>우노</h1></div>`;
+$('#bg').innerHTML=['b3','r9','wW','g6','yD','r0','bS','g2','y5','rR','wF','b8'].map((k,i)=>`<i class="card ${CardArt.css(k)}" style="left:${(i*37+4)%100}%;--s:${.7+(i*5%7)/10};--t:${17+i*7%13}s;--w:${-i*4.3}s;--a:${(i%2?1:-1)*(60+i*23)}deg"></i>`).join('');
 function lobby(){
   const r=V.result,order=V.players.map((p,i)=>({...p,i}));if(r)order.sort((a,b)=>b.score-a.score);
   return `<div class="box">${r?`<h1>${esc(r.name)} ${V.phase==='over'?'최종 우승!':'승리!'}</h1><p>이번 판 +${r.sum}점. ${V.phase==='over'?'500점을 넘겼어요.':'먼저 500점이면 최종 우승이에요.'}</p>`:`<h2>${V.players.length}명 모였어요</h2>`}
@@ -908,17 +931,23 @@ function table3d(){
   const {my,canDraw,canPlay,msg,acts,hand,chooser}=turnState(),N=V.players.length,order=[];
   const most=document.documentElement.clientWidth<480||innerHeight<=480?4:6;
   for(let k=0;k<Math.min(N,most);k++)order.push((((V.turn+V.dir*k)%N)+N)%N);
-  const n=hand.length,rows=Math.min(3,Math.ceil(n/10)),per=Math.ceil(n/Math.max(rows,1)),vw=document.documentElement.clientWidth,w=Math.min(vw,760)-24;
-  const cards=hand.map((i,j)=>{
+  const n=hand.length,rows=Math.min(3,Math.ceil(n/(innerHeight<=480?14:10))),per=Math.ceil(n/Math.max(rows,1)),vw=document.documentElement.clientWidth,w=innerHeight<=480?Math.min(vw,900)*.64:Math.min(vw,760)-24;
+  let drop=0;
+  const spots=hand.map((i,j)=>{
     const row=Math.floor(j/per),len=Math.min(per,n-row*per),d=j-row*per-(len-1)/2,step=Math.min(50,(w-124)/Math.max(per-1,1));
-    const y=(rows-1-row)*-40+d*d*Math.min(1.6,30/(len*len))*1.2,ok=my&&canPlay(i);
-    return card(i,my?(ok?'can':'no'):'',`data-a="play" data-i="${i}" style="--dx:${(d*step).toFixed(1)}px;--dy:${y.toFixed(1)}px;--rot:${(d*Math.min(4,30/len)).toFixed(1)}deg"`);
+    const y=(rows-1-row)*-40+d*d*Math.min(1.6,30/(len*len))*1.2,rot=d*Math.min(4,30/len),q=Math.abs(rot)*Math.PI/180;
+    drop=Math.max(drop,y+63*(1-Math.cos(q))+35*Math.sin(q));
+    return {i,x:d*step,y,rot};
+  });
+  const cards=spots.map(({i,x,y,rot})=>{
+    const ok=my&&canPlay(i);
+    return card(i,my?(ok?'can':'no'):'',`data-a="play" data-i="${i}" style="--dx:${x.toFixed(1)}px;--dy:${(y-drop).toFixed(1)}px;--rot:${rot.toFixed(1)}deg"`);
   }).join('');
   return `<div class="order" aria-label="차례 순서">${order.map((i,k)=>`<span class="${k?'':'now'}">${i===V.me?'나':esc(V.players[i].name)}</span>`).join('<b>➜</b>')}${N>most?'<b>➜</b>':''}</div>
   <div class="log3">${V.log.slice(-2).map(esc).join('<br>')}</div><div class="gap"></div>
   <div class="now3"><div class="msg">${msg}</div>${colorPill()}</div>
   <div class="acts">${acts}${canDraw?'<button data-a="draw">1장 뽑기</button>':''}</div>
-  <div class="fan" style="height:${rows?112+(rows-1)*40:0}px">${cards}</div>${chooser}`;
+  <div class="fan" style="height:${rows?Math.ceil(120+drop+(rows-1)*40):0}px">${cards}</div>${chooser}`;
 }
 function table(){
   const {my,canDraw,canPlay,msg,acts,hand,chooser}=turnState(),start=V.me<0?0:V.me+1,N=V.players.length,seats=[];
@@ -939,22 +968,81 @@ document.addEventListener('click',e=>{
   else if(a==='cancel')picking=null;
   else if(Object.hasOwn(TABLE,a))table1(a,i);
   else if(a==='play'){
-    if(V.turn!==V.me)return toast('아직 내 차례가 아니에요');
-    if(CARDS[i].c==='w'&&V.pend===null&&V.color&&(V.drawn===null||V.drawn===i))picking=i;else me({k:'play',i,tn});
+    if(b.closest('.fan')&&e.detail)return;   // 손가락·마우스는 끌어서, 키보드는 Enter로
+    tryPlay(i);
   }
   else if(a==='color'){if(picking!==null){me({k:'play',i:picking,c:b.dataset.c,tn});picking=null}else me({k:'color',c:b.dataset.c,tn})}
   else me({k:a,tn});
   render();
 });
+// ===== 카드 끌어서 내기 =====
+function tryPlay(i){
+  if(!V||V.phase!=='play')return false;
+  if(V.turn!==V.me){toast('아직 내 차례가 아니에요');return false}
+  if(V.players[V.me].auto)return false;
+  if(V.pend!==null){toast('+4를 받을지 도전할지 먼저 골라주세요');return false}
+  if(!V.hand.includes(i))return false;
+  if(!turnState().canPlay(i)){toast(V.drawn!==null?'방금 뽑은 카드만 낼 수 있어요':'지금은 낼 수 없는 카드예요');return false}
+  if(CARDS[i].c==='w'){picking=i;return 'pick'}
+  me({k:'play',i,tn:V.tn});return true;
+}
+let drag=null,dropped=-1,sent=null;   // drag: 끄는 중, sent: 냈지만 아직 확인 전인 카드
+const ghost=$('#ghost'),cardEl=i=>document.querySelector(`.fan .card[data-i="${i}"]`);
+function markDrag(){
+  if(sent&&V&&(V.phase!=='play'||!V.hand.includes(sent.i)))endGhost();
+  if(drag){const c=cardEl(drag.i);if(!c)stopDrag();else c.classList.add(drag.out?'out':'up')}
+  if(sent){const c=cardEl(sent.i);if(c)c.classList.add('out')}
+}
+function endGhost(){if(sent)clearTimeout(sent.h);sent=null;if(!drag)ghost.style.display='none'}
+function clearMarks(){document.querySelectorAll('.fan .up,.fan .out').forEach(c=>c.classList.remove('up','out'))}
+function stopDrag(){drag=null;ghost.style.display='none';ghost.className='';clearMarks()}
+const moveGhost=(x,y,k=1)=>ghost.style.transform=`translate(${x}px,${y}px) scale(${k})`;
+$('#app').addEventListener('pointerdown',e=>{
+  const c=e.target.closest('.fan .card');if(!c||drag||sent||e.button)return;
+  drag={i:+c.dataset.i,id:e.pointerId,x:e.clientX,y:e.clientY,out:false,ready:false,slid:false};
+  try{$('#app').setPointerCapture(e.pointerId)}catch{}
+  clearMarks();c.classList.add('up');
+});
+$('#app').addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const up=drag.y-e.clientY;
+  if(!drag.out){
+    // 옆으로 밀면 손가락 아래 카드로 바뀌고, 위로 올리면 그 카드가 빠져나온다
+    if(up<22){
+      if(Math.abs(e.clientX-drag.x)>8){drag.slid=true;const c=document.elementsFromPoint(e.clientX,e.clientY).find(q=>q.matches('.fan .card'));if(c&&+c.dataset.i!==drag.i){drag.i=+c.dataset.i;clearMarks();c.classList.add('up')}}
+      return;
+    }
+    drag.out=true;clearMarks();cardEl(drag.i)?.classList.add('out');
+    const k=CARDS[drag.i];ghost.className='card '+CardArt.css(k.c+k.v);ghost.style.display='block';
+  }
+  drag.ready=up>70;ghost.classList.toggle('ready',drag.ready&&V.turn===V.me&&turnState().canPlay(drag.i));
+  moveGhost(e.clientX,e.clientY);
+});
+$('#app').addEventListener('pointerup',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const d=drag;
+  if(!d.out){stopDrag();if(!d.slid)toast('카드를 위로 끌어서 내세요');return}
+  if(!d.ready){stopDrag();return}
+  drag=null;sent={i:d.i};dropped=d.i;
+  const ok=tryPlay(d.i);
+  if(ok===true){
+    // 버린 더미로 날아가고, 냈다는 확인이 오면 사라진다
+    if(sent){const [x,y]=Scene3D.pileXY();ghost.classList.add('fly');moveGhost(x,y+25,.8);sent.h=setTimeout(()=>{endGhost();clearMarks();dropped=-1},2500)}
+    else stopDrag();
+  }else{sent=null;dropped=-1;stopDrag();render()}
+});
+$('#app').addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.id)stopDrag()});
+
 document.addEventListener('submit',e=>{
   e.preventDefault();const v=$('#name').value.trim();if(!v)return toast('이름을 써주세요');
   name=v;store.set('uno_name'+slot,v);store.set('uno_ch'+slot,ch);enter();
 });
 function enter(){joined=Date.now();hostAt=Math.max(hostAt,Date.now()-wait+2500);store.set(inKey,'1');hello();render()}
-window.addEventListener('resize',()=>render());
+function fit(){const v=window.visualViewport;document.documentElement.style.setProperty('--vh',(v&&v.scale===1?Math.min(v.height,innerHeight):innerHeight)+'px');render()}
+window.addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 window.addEventListener('hashchange',()=>location.reload());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(isHost&&!asleep())beat();else if(joined)hello()});
-(async()=>{render();await initNet();if(store.get(inKey)&&name)enter();render()})();
+(async()=>{fit();await initNet();if(store.get(inKey)&&name)enter();render()})();
 let ticks=0;
 setInterval(()=>{
   const now=Date.now();
